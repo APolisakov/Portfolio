@@ -4,10 +4,7 @@
 
 Аналитик данных · BI-аналитик · Data Scientist (junior) · Автоматизация и парсинг
 
-> **Просмотреть HTML-версию портфолио:** откройте [index.html](index.html) в браузере
-> или через GitHub Pages по адресу
-> [https://APolisakov.github.io/Portfolio/](https://APolisakov.github.io/Portfolio/)
-> (после активации Pages в настройках репозитория).
+> **Веб-версия портфолио:** https://APolisakov.github.io/Portfolio/
 
 ## Контакты
 
