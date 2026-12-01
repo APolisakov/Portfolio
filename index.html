@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио аналитика данных — Александр Польшаков</title>
+<meta name="description" content="Портфолио аналитика данных: курсы Яндекс Практикум, обучение датасайенсу, парсинг, BI-дашборды, автоматизация, SQL, Python, Power BI, Tableau, машинное обучение.">
+<style>
+  :root{
+    --ink:#1a2233;
+    --ink-soft:#3a4660;
+    --muted:#64708a;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --line:#e3e7ee;
+    --accent:#0f4c81;
+    --accent-2:#1f7a8c;
+    --gold:#b7791f;
+    --shadow:0 1px 3px rgba(16,30,54,.08),0 8px 24px rgba(16,30,54,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header.hero{
+    background:linear-gradient(135deg,#0d3a63 0%,#0f4c81 55%,#1f7a8c 100%);
+    color:#fff;
+    padding:64px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;right:-80px;top:-80px;width:340px;height:340px;
+    border-radius:50%;background:rgba(255,255,255,.06);
+  }
+  .hero-inner{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fd0e8;margin:0 0 10px}
+  h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;line-height:1.15;font-weight:700}
+  .subtitle{font-size:18px;color:#d8e7f3;margin:0 0 20px}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .contact a,.contact span{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;
+  }
+  .contact a:hover{background:rgba(255,255,255,.2)}
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:280px;flex:0 0 320px}
+  .meta-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px}
+  .meta-card .n{font-size:24px;font-weight:700;line-height:1}
+  .meta-card .l{font-size:12px;color:#c4daea;margin-top:4px}
+  nav.topnav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:50}
+  nav.topnav .wrap{display:flex;gap:4px;overflow-x:auto}
+  nav.topnav a{color:var(--ink-soft);text-decoration:none;padding:14px 14px;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
+  nav.topnav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  main{padding:48px 0 20px}
+  section{padding:40px 0;scroll-margin-top:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+  .sec-head h2{font-size:26px;margin:0;color:var(--ink)}
+  .sec-head .en{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .lead{font-size:17px;color:var(--ink-soft);max-width:860px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card .role-line{font-weight:600;color:var(--accent-2);font-size:13px;margin-bottom:8px}
+  .card .tag{display:inline-block;background:#eaf2fa;color:var(--accent);font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;margin:0 6px 8px 0}
+  .card p{color:var(--ink-soft);font-size:14.5px;margin:0 0 12px}
+  .card .result{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
+  .card .result b{color:var(--accent)}
+  .card a.more{color:var(--accent-2);font-weight:600;font-size:14px;text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+  .card ul{margin:8px 0 0;padding-left:18px;color:var(--ink-soft);font-size:14.5px}
+  .card li{margin-bottom:6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#eef4ee;color:#2f6b3a;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stack .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stack .item b{display:block;font-size:13px;margin-bottom:2px}
+  .stack .item span{font-size:12px;color:var(--muted)}
+  .skillbar{margin-bottom:14px}
+  .skillbar .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+  .skillbar .track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .skillbar .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
+  .exp-item{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .exp-item:last-child{border-bottom:none}
+  .exp-date{flex:0 0 150px;font-size:13px;color:var(--muted);padding-top:2px}
+  .exp-body h3{margin:0 0 4px;font-size:17px}
+  .exp-body .role{font-weight:600;color:var(--accent);font-size:14px;margin-bottom:6px}
+  .exp-body ul{margin:6px 0 0;padding-left:18px;color:var(--ink-soft);font-size:14.5px}
+  .exp-body li{margin-bottom:6px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(min-width:1100px){.two-col .card{height:100%}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .notes{font-size:13px;color:var(--muted);margin-top:18px}
+  footer{background:#0d2135;color:#b7c6d6;padding:32px 0;margin-top:40px;font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  @media(max-width:760px){
+    .hero-inner{flex-direction:column;align-items:flex-start}
+    .hero-meta{flex-basis:100%;grid-template-columns:1fr 1fr}
+    .exp-item{flex-direction:column;gap:6px}
+    .exp-date{flex:none}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    nav.topnav,.hero-meta,footer{display:none}
+    header.hero{background:#fff;color:#000;padding:0 0 20px}
+    header.hero .kicker,header.hero .subtitle{color:#333}
+    header.hero .contact a,header.hero .contact span{color:#0f4c81;border-color:#999;background:none}
+    main{padding:0}
+    section{padding:14px 0;page-break-inside:avoid}
+    .card,.exp-item,.stack .item{box-shadow:none;border-color:#bbb}
+    .wrap{max-width:none;padding:0}
+    .hero-inner{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="kicker">Портфолио аналитика данных</p>
+      <h1>Александр Польшаков</h1>
+      <p class="subtitle">Аналитик данных · BI-аналитик · Data Scientist (junior) · Автоматизация и парсинг</p>
+      <div class="contact">
+        <a href="mailto:apolisakov@yandex.ru">apolisakov@yandex.ru</a>
+        <a href="tel:+79992086628">+7 (999) 208-66-28</a>
+        <span>Санкт-Петербург / Мурино</span>
+        <a href="https://github.com/APolisakov" target="_blank" rel="noopener">github.com/APolisakov</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-card"><div class="n">15+</div><div class="l">рабочих скриптов и дашбордов в проде</div></div>
+      <div class="meta-card"><div class="n">5</div><div class="l">учебных проектов и ML-кейсов</div></div>
+      <div class="meta-card"><div class="n">6+</div><div class="l">инструментов аналитики и BI</div></div>
+      <div class="meta-card"><div class="n">9 мес</div><div class="l">курс «Аналитик данных»</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Разделы">
+  <div class="wrap">
+    <a href="#about">Обо мне</a>
+    <a href="#skills">Навыки</a>
+    <a href="#ds">Обучение датасайенсу</a>
+    <a href="#work">Рабочие скрипты</a>
+    <a href="#pet">Pet-проекты</a>
+    <a href="#projects">Проекты курса</a>
+    <a href="#experience">Опыт</a>
+    <a href="#education">Образование</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <section id="about">
+      <div class="sec-head"><h2>Обо мне</h2><span class="en">About</span></div>
+      <p class="lead">
+        Я аналитик данных с производственным и техническим бэкграундом. На текущей работе строю BI-дашборды, пишу продакшн-скрипты
+        на Python (выгрузки из Outlook, парсинг, автоматизация отчётности, контроль данных). Прошёл курс «Аналитик данных»
+        в Яндекс Практикуме, а также стажировку по датасайенсу в сервисах «Сарафан» и «Докт24», где на реальных медицинских данных
+        строил и обучал модели машинного обучения: исследовательский и статистический анализ признаков, работа с выбросами
+        и мультиколлинеарностью, построение пайплайнов, подбор гиперпараметров, поиск важности признаков.
+      </p>
+      <p class="lead" style="margin-top:14px">
+        Продолжaю самостоятельно осваивать датасайенс (scikit-learn, ML-пайплайны) и практиковаться на пет-проектах по парсингу
+        и прогнозированию. Умею доводить данные до управленческого решения и измерять эффект внедрений.
+      </p>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Навыки</h2><span class="en">Skills</span></div>
+      <div class="grid">
+        <div class="card" style="grid-column:1/-1">
+          <h3>Общая карта компетенций</h3>
+          <div class="skillbar"><div class="row"><span>Python (pandas, numpy, matplotlib, seaborn, scipy, BeautifulSoup/Requests)</span><span>90%</span></div><div class="track" role="img" aria-label="уровень 90%"><div class="fill" style="width:90%"></div></div></div>
+          <div class="skillbar"><div class="row"><span>SQL (PostgreSQL, MS SQL, SQL Server, SQLAlchemy, PyODBC, оконные функции)</span><span>90%</span></div><div class="track" role="img" aria-label="уровень 90%"><div class="fill" style="width:90%"></div></div></div>
+          <div class="skillbar"><div class="row"><span>Power BI (DAX, Power Query) + Tableau</span><span>85%</span></div><div class="track" role="img" aria-label="уровень 85%"><div class="fill" style="width:85%"></div></div></div>
+          <div class="skillbar"><div class="row"><span>Машинное обучение (scikit-learn, CatBoost, пайплайны, подбор гиперпараметров)</span><span>75%</span></div><div class="track" role="img" aria-label="уровень 75%"><div class="fill" style="width:75%"></div></div></div>
+          <div class="skillbar"><div class="row"><span>Парсинг и сбор данных (BeautifulSoup, Requests, работа с API)</span><span>85%</span></div><div class="track" role="img" aria-label="уровень 85%"><div class="fill" style="width:85%"></div></div></div>
+          <div class="skillbar"><div class="row"><span>Автоматизация процессов (Outlook COM, Excel, 1С/ERP, скрипты)</span><span>90%</span></div><div class="track" role="img" aria-label="уровень 90%"><div class="fill" style="width:90%"></div></div></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="item"><b>Python</b><span>pandas, numpy, matplotlib, seaborn, scipy, scikit-learn, BeautifulSoup, Requests, SQLAlchemy</span></div>
+        <div class="item"><b>SQL</b><span>PostgreSQL, MS SQL, SQL Server, PyODBC, DBeaver, подзапросы, JOIN, оконные функции</span></div>
+        <div class="item"><b>BI</b><span>Power BI (DAX, Power Query), Tableau, дашборды, ad-hoc отчёты</span></div>
+        <div class="item"><b>ML</b><span>классификация, пайплайны, балансировка классов, подбор гиперпараметров, оценка моделей</span></div>
+        <div class="item"><b>Парсинг</b><span>веб-скрейпинг, сбор данных с сайтов, обработка и объединение таблиц</span></div>
+        <div class="item"><b>Инструменты</b><span>Jupyter, Git, Excel, Outlook COM, 1С/ERP, Битрикс24, WinInet</span></div>
+      </div>
+    </section>
+
+    <section id="ds">
+      <div class="sec-head"><h2>Обучение датасайенсу</h2><span class="en">Data Science</span></div>
+      <p class="lead" style="margin-bottom:24px">
+        Помимо курса «Аналитик данных» в Яндекс Практикуме я осваиваю машинное обучение: scikit-learn, пайплайны,
+        балансировку классов и оценку моделей — на учебных и реальных данных. На стажировке в сервисах «Сарафан» и «Докт24»
+        выполнял реальные ML-проекты на медицинских данных.
+      </p>
+      <div class="two-col">
+        <article class="card">
+          <span class="chip">Обучение scikit-learn</span>
+          <h3>ML-пайплайны и scikit-learn</h3>
+          <div class="tags"><span class="tag">scikit-learn</span><span class="tag">Pipeline</span><span class="tag">GridSearch</span></div>
+          <p>
+            Самостоятельное углублённое изучение библиотеки scikit-learn: построение пайплайнов предобработки и моделей,
+            подбор гиперпараметров, оценка качества, работа с категориальными и числовыми признаками.
+          </p>
+          <div class="result"><b>Навыки:</b> Pipeline, ColumnTransformer, GridSearchCV, кросс-валидация, метрики классификации.</div>
+        </article>
+
+        <article class="card">
+          <span class="chip">Pet-проект</span>
+          <h3>Прогнозирование цены автомобиля</h3>
+          <div class="tags"><span class="tag">scikit-learn</span><span class="tag">BeautifulSoup</span><span class="tag">Requests</span></div>
+          <p>
+            Сбор открытых данных с сайта продажи автомобилей, обработка собранных данных и построение модели
+            предсказания цены продажи автомобиля — связка «парсинг → EDA → ML».
+          </p>
+          <div class="result"><b>Статус:</b> проект в работе; демонстрирует полный стек сбор данных + машинное обучение.</div>
+        </article>
+
+        <article class="card">
+          <span class="chip">ML на медицинских данных</span>
+          <h3>Прогнозирование сахарного диабета</h3>
+          <div class="tags"><span class="tag">scikit-learn</span><span class="tag">SelectKBest</span><span class="tag">CatBoost</span></div>
+          <p>
+            Предсказание наличия диабета по демографическим и клиническим данным. Обработка большого числа пропусков,
+            отбор признаков фильтрационным методом SelectKBest, подбор гиперпараметров, оценка на кросс-валидации.
+          </p>
+          <div class="result"><b>Результат:</b> F1 macro повышен с 0.73 до 0.75 за счёт отбора признаков; лучшая модель CatBoostClassifier.</div>
+        </article>
+
+        <article class="card">
+          <span class="chip">ML на медицинских данных</span>
+          <h3>Рекомендация типа операции — Тетрада Фалло</h3>
+          <div class="tags"><span class="tag">RandomForest</span><span class="tag">ADASYN</span><span class="tag">дисбаланс классов</span></div>
+          <p>
+            Прогнозирование целесообразного типа операции при врождённом пороке сердца «Тетрада Фалло». Работа с сильным
+            дисбалансом классов, синтез данных разными способами (лучший — ADASYN), взвешивание классов.
+          </p>
+          <div class="result"><b>Результат:</b> F1 macro поднят с 0.73 до 0.75 (ADASYN) и до 0.78 (RandomForest с взвешиванием классов).</div>
+        </article>
+
+        <article class="card">
+          <span class="chip">ML на медицинских данных</span>
+          <h3>Прогнозирование артериального давления</h3>
+          <div class="tags"><span class="tag">EDA</span><span class="tag">feature engineering</span><span class="tag">подбор гиперпараметров</span></div>
+          <p>
+            Построение модели предсказания давления по медицинским данным: EDA, обработка и генерация признаков,
+            удаление признаков с большим процентом пропусков, разработка модели на кросс-валидации.
+          </p>
+          <div class="result"><b>Результат:</b> модель прогнозирования давления, пайплайн предобработки и подбор гиперпараметров.</div>
+        </article>
+
+        <article class="card">
+          <span class="chip">ML на медицинских данных</span>
+          <h3>Выявление осложнений у детей и взрослых</h3>
+          <div class="tags"><span class="tag">EDA</span><span class="tag">feature importance</span><span class="tag">CatBoost</span><span class="tag">LightGBM</span></div>
+          <p>
+            Построение моделей предсказания послеоперационных осложнений у детей и взрослых на данных (48 признаков,
+            ~2200 пациентов): очистка данных, проверка и удаление дубликатов, feature engineering, feature importance.
+          </p>
+          <div class="result"><b>Результат:</b> модели оценки риска осложнений с метрикой F1 macro на кросс-валидации.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="sec-head"><h2>Рабочие скрипты</h2><span class="en">Production scripts</span></div>
+      <p class="lead" style="margin-bottom:24px">
+        Скрипты, которые я пишу и поддерживаю на текущей работе: дашборды на SQL Server, выгрузки из Outlook,
+        парсинг, ежедневная и еженедельная отчётность.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>BI-дашборды на SQL Server</h3>
+          <div class="tags"><span class="tag">SQL Server</span><span class="tag">PyODBC</span><span class="tag">SQLAlchemy</span><span class="tag">pandas</span></div>
+          <p>
+            Дашборды и сводки, обновляемые запросами к SQL Server: сводка по мойкам и выпуску ТС,
+            состав смены, мониторинг жалоб, динамика КП СБО / СПВ / ПЗР по площадкам. Автоматический расчёт агрегатов и контроль качества данных.
+          </p>
+          <div class="result"><b>Применение:</b> еженедельные презентации руководству, контроль операционных метрик в реальном времени.</div>
+        </article>
+
+        <article class="card">
+          <h3>Автоматизация загрузки данных из Outlook</h3>
+          <div class="tags"><span class="tag">Outlook COM</span><span class="tag">pandas</span><span class="tag">БД</span></div>
+          <p>
+            Ежедневный скрипт чтения вложений из почтовых писем (мем-ордера), загрузка и обработка данных,
+            занесение в базу, резервное копирование CSV и анализ поступившей информации.
+          </p>
+          <div class="result"><b>Эффект:</b> исключён ручной перенос финансоовых данных, ускорено закрытие периода.</div>
+        </article>
+
+        <article class="card">
+          <h3>Парсинг и выгрузки</h3>
+          <div class="tags"><span class="tag">Парсинг НСИ</span><span class="tag">Автогородпай</span><span class="tag">csv → xlsx</span></div>
+          <p>
+            Парсинг справочно-нормативной информации, скрипт анализа билетов Автогородпай (загрузка по дате расчёта,
+            построение таблицы рейсов, анализ билетов), конвертация CSV в Excel и миграция данных между базами.
+          </p>
+          <div class="result"><b>Применение:</b> регулярные выгрузки для отдела, перенос данных, контроль дублей.</div>
+        </article>
+
+        <article class="card">
+          <h3>Контроль качества данных и служебные утилиты</h3>
+          <div class="tags"><span class="tag">таг/метки</span><span class="tag">представления</span><span class="tag">дубликаты</span></div>
+          <p>
+            Поиск транспортных средств без меток (124 ТС), поиск полей и представлений в БД, удаление дубликатов,
+            проверка корректности отчётных данных и сборка еженедельной презентации с ключевыми метриками.
+          </p>
+          <div class="result"><b>Эффект:</b> снижено время ручной проверки, автоматизированы регулярные контрольные задачи.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pet">
+      <div class="sec-head"><h2>Pet-проекты</h2><span class="en">Pet projects</span></div>
+      <p class="lead" style="margin-bottom:24px">
+        Самостоятельные проекты: сбор данных из открытых источников и их анализ для решения реальных задач.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>Сравнение цен на сайтах</h3>
+          <div class="tags"><span class="tag">BeautifulSoup</span><span class="tag">Requests</span><span class="tag">pandas</span><span class="tag">Tableau</span></div>
+          <p>
+            Пет-проект: сбор открытых данных с сайтов двух компаний, анализ средней цены, доли акционных товаров и среднего
+            процента скидок по ценовым категориям, группам и брендам. Выгрузка результата в интерактивный дашборд Tableau.
+          </p>
+          <div class="result"><b>Результат:</b> таблица сравнения цен + дашборд для анализа ценообразования конкурентов.</div>
+          <a class="more" href="https://github.com/APolisakov/parsing" target="_blank" rel="noopener">Смотреть на GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><h2>Проекты курса Яндекс Практикум</h2><span class="en">Course projects</span></div>
+      <p class="lead" style="margin-bottom:24px">
+        Учебные проекты курса «Аналитик данных». Исходный код открыт на GitHub.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Анализ оттока банковских клиентов</h3>
+          <div class="tags"><span class="tag">pandas</span><span class="tag">numpy</span><span class="tag">scipy</span><span class="tag">seaborn</span><span class="tag">matplotlib</span></div>
+          <p>
+            Исследование причин оттока клиентов банка: предобработка, EDA, распределения, проверка статистических гипотез.
+            Сегментация клиентов по профилю риска и рекомендации по удержанию.
+          </p>
+          <div class="result"><b>Результат:</b> выделены ключевые факторы оттока, сформулированы рекомендации по удержанию для каждого сегмента.</div>
+          <a class="more" href="https://github.com/APolisakov/Portfolio/tree/main/customer_outflow" target="_blank" rel="noopener">Смотреть проект →</a>
+        </article>
+
+        <article class="card">
+          <h3>Анализ продаж компьютерных игр</h3>
+          <div class="tags"><span class="tag">pandas</span><span class="tag">numpy</span><span class="tag">scipy.stats</span><span class="tag">seaborn</span></div>
+          <p>
+            Влияние платформы, жанра, оценок критиков и пользователей и ESRB-рейтинга на продажи в разных регионах.
+            Исследование рынка по периодам и прогноз популярных продуктов и рекламных кампаний.
+          </p>
+          <div class="result"><b>Результат:</b> выявлены закономерности успешности игр, выводы для планирования закупок и маркетинга.</div>
+          <a class="more" href="https://github.com/APolisakov/Portfolio/tree/main/geme_sale" target="_blank" rel="noopener">Смотреть проект →</a>
+        </article>
+
+        <article class="card">
+          <h3>Анализ сервиса чтения книг по подписке (SQL)</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL</span></div>
+          <p>
+            Анализ реляционной базы данных: книги, авторы, издатели, оценки и рецензии. SQL-запросы для выявления
+            популярных книг, активности пользователей и оценки качества данных.
+          </p>
+          <div class="result"><b>Результат:</b> целостное ценностное предложение для нового продукта на основе читательского поведения.</div>
+          <a class="more" href="https://github.com/APolisakov/Portfolio/tree/main/reading_service" target="_blank" rel="noopener">Смотреть проект →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head"><h2>Опыт работы</h2><span class="en">Experience</span></div>
+      <div class="card" style="padding:8px 22px">
+        <div class="exp-item">
+          <div class="exp-date">Июль 2025 — наст. время</div>
+          <div class="exp-body">
+            <h3>ООО «ВЕСТ-СЕРВИС» · Санкт-Петербург</h3>
+            <div class="role">Инженер-аналитик (перевозки, логистика, склад, ВЭД)</div>
+            <ul>
+              <li>Разработал и внедрил дашборды Power BI / скриптовые отчёты на SQL Server (SQL-запросы): сбор, трансформация, валидация, визуализация; сократил время подготовки отчётности до 40%.</li>
+              <li>Пишу продакшн-скрипты Python: выгрузка из Outlook, парсинг, автоматизация отчётности, контроль данных.</li>
+              <li>Анализ жалоб для выявления системных проблем — сокращение повторных обращений на 60%.</li>
+              <li>Оптимизировал процесс возврата средств: срок обработки с 30 до 7 дней, доля необоснованных выплат −15%.</li>
+              <li>Скрипт проверки камер автобусов нейросетью (точность ~85%) — высвободил 6 часов в неделю.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Авг 2024 — Янв 2025</div>
+          <div class="exp-body">
+            <h3>Сервисы Сарафан и Докт24</h3>
+            <div class="role">Data Scientist (стажировка)</div>
+            <ul>
+              <li>Предобработка, EDA, работа с выбросами и мультиколлинеарностью, построение пайплайнов.</li>
+              <li>Модели прогнозирования диабета, типа операции, давления и осложнений на медицинских данных, подбор гиперпараметров.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Фев 2007 — Янв 2025</div>
+          <div class="exp-body">
+            <h3>ЗАО «Тираэт»</h3>
+            <div class="role">Инженер, специалист по IT, логистике и аналитике данных</div>
+            <ul>
+              <li>e-commerce: анализ продаж на Python и SQL, прогнозирование спроса с учётом сезонности, рост продаж.</li>
+              <li>Разработка и внедрение системы управления складом и контроля остатков — снижение ошибок при отгрузке.</li>
+              <li>Проектирование и монтаж сетей, видеонаблюдения, АТС; участие в компьютеризации школ.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head"><h2>Образование и обучение</h2><span class="en">Education</span></div>
+      <table>
+        <thead><tr><th>Год</th><th>Учебное заведение</th><th>Специальность</th></tr></thead>
+        <tbody>
+          <tr><td>2024</td><td>Яндекс Практикум</td><td>Курс «Аналитик данных»: очистка данных, EDA, статистика и проверка гипотез, SQL, Python, визуализация, основы ML.</td></tr>
+          <tr><td>2024–н.в.</td><td>Самостоятельно + стажировка («Сарафан», «Докт24»)</td><td>Обучение датасайенсу: scikit-learn, ML-пайплайны, работа с дисбалансом классов; практика на медицинских данных.</td></tr>
+          <tr><td>2027 (ожид.)</td><td>Институт профессионального образования, Москва</td><td>Цифровая экономика, специалист в области инновационных финансовых технологий.</td></tr>
+          <tr><td>2014</td><td>ПГУ им. Т. Г. Шевченко</td><td>Вычислительные машины, комплексы, системы и сети (инженер).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="notes">
+      Портфолио составлено по материалам: курса «Аналитик данных» Яндекс Практикума, стажировки по датасайенсу в сервисах «Сарафан» и «Докт24»,
+      учебных проектов по ML (scikit-learn), парсинговых пет-проектов и реальных рабочих скриптов и дашбордов текущей должности.
+      Коды проектов доступны на GitHub.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Александр Польшаков · Портфолио аналитика данных</span>
+    <span>Контакты: <a href="mailto:apolisakov@yandex.ru" style="color:#cfe3f5">apolisakov@yandex.ru</a> · +7 (999) 208-66-28</span>
+  </div>
+</footer>
+
+</body>
+</html>
